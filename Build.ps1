@@ -9,5 +9,5 @@ if ($mode -eq "SideloadOnly") {
   $certificate = "PackageCertificateKeyFile=Telegram.Msix_TemporaryKey.pfx"
 }
 
-.\UpdateManifest.ps1 -path "Telegram.Msix\\" -config "RELEASE" -mode "$mode"
+.\UpdateManifest.ps1 -path "unigram.Msix\\" -config "RELEASE" -mode "$mode"
 msbuild Telegram.sln /target:Telegram_Msix /p:Configuration=Release /p:Platform="$arch" /p:UapAppxPackageBuildMode=$mode /p:AppxBundlePlatforms="$arch" /p:AppxBundle=Always /p:AppxPackageSigningEnabled=True /p:$certificate
